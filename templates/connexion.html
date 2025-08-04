@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page de connexion à O-Kampus - Plateforme étudiante">
+    <title>O-Kampus - Connexion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #CE1126;
+            --red-hover: #A50E1E;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --gray: #E0E0E0;
+            --dark-gray: #666666;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Chargement progressif */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--red);
+            z-index: 9999;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: loading 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes loading {
+            0% { transform: scaleX(0); }
+            50% { transform: scaleX(1); }
+            100% { transform: scaleX(0); transform-origin: right; }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body class="login-page">
+    <!-- Bouton de retour amélioré avec ARIA -->
+    <a href="/" class="back-button" aria-label="Retour à l'accueil">
+        <i class="fas fa-arrow-left"></i> Retour
+    </a>
+    
+    <div class="login-container">
+        <div class="login-header">
+            <img src="../static/images/o_kampus.png" alt="Logo O-Kampus" class="logo" loading="lazy">
+            <h1>Connectez-vous</h1>
+            <p>Accédez à votre espace O-Kampus</p>
+        </div>
+
+        <form class="login-form" id="loginForm" novalidate>
+            <div class="input-group">
+                <label for="email" class="sr-only">Adresse email</label>
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Adresse email" required
+                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                <div class="error-message" id="email-error"></div>
+            </div>
+            
+            <div class="input-group">
+                <label for="password" class="sr-only">Mot de passe</label>
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required
+                       minlength="8">
+                <button type="button" class="toggle-password" aria-label="Afficher le mot de passe">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <div class="error-message" id="password-error"></div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember"> Se souvenir de moi
+                </label>
+                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                <span class="btn-text">Se connecter</span>
+                <div class="loader hidden"></div>
+            </button>
+
+            <div class="separator">
+                <span class="line"></span>
+                <span class="text">ou</span>
+                <span class="line"></span>
+            </div>
+
+            <div class="social-login">
+                <p class="social-text">Connectez-vous avec :</p>
+                <div class="social-icons">
+                    <a href="#" class="social-btn google" aria-label="Se connecter avec Google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn facebook" aria-label="Se connecter avec Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="register-link">
+                Nouveau sur O-Kampus ? <a href="/inscription" class="register-cta">Créez un compte</a>
+            </div>
+        </form>
+    </div>
+    
+    <script src="../static/js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Gestion du formulaire
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        const loginBtn = document.querySelector('.login-btn');
+        const btnText = document.querySelector('.btn-text');
+        const loader = document.querySelector('.loader');
+
+        // Toggle password visibility
+        document.querySelector('.toggle-password').addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
+            this.setAttribute('aria-label', type === 'password' ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
+        });
+
+        // Validation en temps réel
+        emailInput.addEventListener('input', validateEmail);
+        passwordInput.addEventListener('input', validatePassword);
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            if (!email) {
+                emailError.textContent = 'L\'email est requis';
+                return false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = 'Veuillez entrer un email valide';
+                return false;
+            } else {
+                emailError.textContent = '';
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value.trim();
+            if (!password) {
+                passwordError.textContent = 'Le mot de passe est requis';
+                return false;
+            } else if (password.length < 8) {
+                passwordError.textContent = 'Le mot de passe doit contenir au moins 8 caractères';
+                return false;
+            } else {
+                passwordError.textContent = '';
+                return true;
+            }
+        }
+
+        // Soumission du formulaire
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            
+            if (isEmailValid && isPasswordValid) {
+                // Simulation de chargement
+                btnText.classList.add('hidden');
+                loader.classList.remove('hidden');
+                loginBtn.disabled = true;
+                
+                // Simuler une requête AJAX
+                setTimeout(() => {
+                    btnText.classList.remove('hidden');
+                    loader.classList.add('hidden');
+                    loginBtn.disabled = false;
+                    
+                    // Ici vous ajouteriez votre logique de connexion réelle
+                    alert('Connexion réussie (simulation)');
+                }, 1500);
+            }
+        });
+    });
+    </script>
+</body>
+</html>

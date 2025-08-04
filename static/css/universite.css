@@ -1,0 +1,227 @@
+/* Page Université Spécifique */
+.university-page {
+    background-color: var(--light-gray);
+}
+
+.university-hero {
+    position: relative;
+    height: 300px;
+    background: url('../images/university-bg.jpg') center/cover;
+    display: flex;
+    align-items: flex-end;
+    color: var(--white);
+}
+
+.university-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.university-header {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 2rem;
+    text-align: center;
+}
+
+.university-logo {
+    height: 80px;
+    width: 80px;
+    object-fit: contain;
+    background: var(--white);
+    padding: 10px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.university-meta {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.breadcrumb {
+    padding: 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: var(--red);
+}
+
+/* Layout Principal */
+.university-main {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Sidebar */
+.faculty-sidebar {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 1.5rem;
+    align-self: start;
+    position: sticky;
+    top: 100px;
+}
+
+.faculty-list {
+    margin-top: 1.5rem;
+}
+
+.faculty-list li {
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.faculty-list li:hover,
+.faculty-list li.active {
+    background-color: rgba(206, 17, 38, 0.1);
+    color: var(--red);
+}
+
+/* Contenu */
+.faculty-section {
+    display: none;
+}
+
+.faculty-section.active {
+    display: block;
+}
+
+.faculty-header {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--box-shadow);
+}
+
+.faculty-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Grid des filières */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.program-card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.program-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.program-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.program-meta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.program-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.program-features {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.program-features li {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.program-footer {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+}
+
+.reaction-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.like-btn, .dislike-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #aaa;
+    transition: var(--transition);
+}
+
+.like-btn.active {
+    color: var(--green);
+}
+
+.dislike-btn.active {
+    color: var(--red);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .university-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .faculty-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 576px) {
+    .programs-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .university-hero {
+        height: 250px;
+    }
+}

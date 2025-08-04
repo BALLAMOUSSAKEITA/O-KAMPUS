@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O-Kampus - Orientation pour nouveaux bacheliers en Guinée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animate.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="../static/images/o_kampus.png" alt="Une image" style="max-width: 60%; height: 60%;">
+                <!--<span>O-Kampus</span>-->
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Services</a>
+                <a href="#universities" class="nav-link">Universités</a>
+                <a href="#fields" class="nav-link">Filières</a>
+                <a href="#testimonials" class="nav-link">Témoignages</a>
+                 <a href="#testimonials" class="nav-link">Bourses</a>
+
+                <a onclick="window.location.href='/connexion';" class="btn btn-primary">Connexion</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <br>
+    <!-- Universities Preview Section -->
+    <section id="universities" class="universities">
+        <div class="container">
+            <div class="section-header wow fadeInUp">
+                <h2 class="section-title">Universités</h2>
+               
+            </div>
+            
+            <div class="university-slider">
+                <div class="university-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="university-img">
+                    <img src="../static/images/univ_uganc_conakry.jpeg" alt="Université Gamal Abdel Nasser">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <div class="university-info">
+                        <h3>Université Gamal Abdel Nasser</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Conakry</p>
+                        <div class="tags">
+                            <span>Publique</span>
+                            <span>12 Facultés</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="university-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="university-img">
+                        <img src="../static/images/univ_sonfonia_conakry.jpg" alt="Université Général Lansana Conté">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.2</span>
+                        </div>
+                    </div>
+                    <div class="university-info">
+                        <h3>Université Général Lansana Conté</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Sonfonia</p>
+                        <div class="tags">
+                            <span>Publique</span>
+                            <span>8 Facultés</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="university-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="university-img">
+                        <img src="../static/images/univ_ujnk_kankan.jpeg" alt="Université Julius Nyerere">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                    <div class="university-info">
+                        <h3>Université Julius Nyerere</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Conakry</p>
+                        <div class="tags">
+                            <span>Publique</span>
+                            <span>6 Facultés</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title wow fadeInUp">Ils ont trouvé leur voie</h2>
+            <p class="section-subtitle wow fadeInUp" data-wow-delay="0.2s">Ce que disent nos utilisateurs</p>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>Grâce à O-Kampus, j'ai pu découvrir la filière qui correspondait vraiment à mes aspirations. Les avis des anciens étudiants m'ont beaucoup aidé dans mon choix.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/80" alt="Aissatou Diallo">
+                        <div class="author-info">
+                            <h4>Aissatou Diallo</h4>
+                            <span>Étudiante en Médecine</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>La plateforme m'a permis de comparer toutes les universités offrant la filière que je voulais. Les informations sur les programmes étaient très complètes.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/80" alt="Mamadou Bah">
+                        <div class="author-info">
+                            <h4>Mamadou Bah</h4>
+                            <span>Étudiant en Informatique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content wow fadeInUp">
+                <h2>Prêt à trouver la voie idéale ?</h2>
+                <p>Créez un compte gratuitement et accédez à toutes les fonctionnalités d'O-Kampus.</p>
+                <div class="cta-buttons">
+                    <a onclick="window.location.href='/inscription';" class="btn btn-primary">S'inscrire maintenant</a>
+                    <a href="#" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <img src="images/logo.png" alt="O-Kampus Logo">
+                        <span>O-Kampus</span>
+                    </div>
+                    <p>La plateforme complète de conseil pour les nouveaux bacheliers et étudiants en Guinée.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#universities">Universités</a></li>
+                        <li><a href="#fields">Filières</a></li>
+                        <li><a href="#testimonials">Témoignages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Guide d'orientation</a></li>
+                        <li><a href="#">Métiers d'avenir</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</li>
+                        <li><i class="fas fa-phone"></i> +224 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> contact@okampus.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-Kampus. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#">Confidentialité</a>
+                    <a href="#">Conditions</a>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="js/scrollreveal.min.js"></script>
+    <script src="../static/js/main.js"></script>
+    <script>
+        // Initialisation des animations
+        new WOW().init();
+        
+        // Configuration de ScrollReveal
+        ScrollReveal().reveal('.wow', {
+            delay: 200,
+            distance: '20px',
+            duration: 900,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)',
+            interval: 100,
+            opacity: 0,
+            origin: 'bottom',
+            rotate: {
+                x: 0,
+                y: 0,
+                z: 0
+            },
+            scale: 1,
+            cleanup: true,
+            mobile: true,
+            reset: false,
+            useDelay: 'always',
+            viewFactor: 0.2,
+            viewOffset: {
+                top: 0,
+                right: 0,
+                bottom: 0,
+                left: 0
+            }
+        });
+
+        // Ajustement dynamique pour mobile
+function adjustHeroPadding() {
+    const navbar = document.querySelector('.navbar');
+    const hero = document.querySelector('.hero');
+    
+    if (window.innerWidth <= 768) {
+        const navbarHeight = navbar.offsetHeight;
+        hero.style.paddingTop = navbarHeight + 'px';
+    } else {
+        hero.style.paddingTop = '';
+    }
+}
+
+// Exécuter au chargement et au redimensionnement
+window.addEventListener('load', adjustHeroPadding);
+window.addEventListener('resize', adjustHeroPadding);
+    </script>
+</body>
+</html>

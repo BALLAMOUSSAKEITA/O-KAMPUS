@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O-Kampus - Orientation pour nouveaux bacheliers en Guinée</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animate.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+    <!-- Barre de navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="../static/images/o_kampus.png" alt="Une image" style="max-width: 60%; height: 60%;">
+                <!--<span>O-Kampus</span>-->
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Services</a>
+                <a href="#universities" class="nav-link">Universités</a>
+                <a href="#fields" class="nav-link">Filières</a>
+                <a href="#testimonials" class="nav-link">Témoignages</a>
+                 <a href="#testimonials" class="nav-link">Bourses</a>
+
+                <a onclick="window.location.href='/connexion';" class="btn btn-primary">Connexion</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="wow fadeInUp">Trouvez la <span>filière parfaite</span> pour votre avenir</h1>
+                <p class="wow fadeInUp" data-wow-delay="0.2s">La plateforme complète de conseil pour les nouveaux bacheliers et étudiants en Guinée</p>
+                
+                <div class="search-box wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="search-tabs">
+                        <button class="tab active" data-tab="university">Université</button>
+                        <button class="tab" data-tab="field">Filière</button>
+                        <button class="tab" data-tab="city">Ville</button>
+                    </div>
+                    <div class="search-input">
+                        <input type="text" placeholder="Rechercher une université...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i> Rechercher
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="feature-card stat-item">
+                        <strong>24</strong>
+                        <span>Universités</span>
+                    </div>
+                    
+                    <div class="feature-card stat-item ">
+                        <strong>156</strong>
+                        <span>Filières</span>
+                    </div>
+                    <div class="feature-card stat-item">
+                        <strong>18</strong>
+                        <span>Villes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-down">
+            <span>Défiler vers le bas</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title wow fadeInUp">Comment O-Kampus vous aide</h2>
+            <p class="section-subtitle wow fadeInUp" data-wow-delay="0.2s">Toutes les ressources pour faire le bon choix d'orientation</p>
+            
+            <div class="features-grid">
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="feature-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Annuaire complet</h3>
+                    <p>Toutes les universités de Guinée classées par ville avec leurs filières disponibles.</p>
+                </div>
+                
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Détails des filières</h3>
+                    <p>Programmes d'études, débouchés professionnels et vidéos explicatives pour chaque filière.</p>
+                </div>
+                
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Avis authentiques</h3>
+                    <p>Retours d'expérience et notations des anciens étudiants pour vous éclairer.</p>
+                </div>
+                
+                <div class="feature-card wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h3>Recherche intelligente</h3>
+                    <p>Trouvez la filière qui correspond à vos aspirations et résultats scolaires.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universities Preview Section -->
+    <section id="universities" class="universities">
+        <div class="container">
+            <div class="section-header wow fadeInUp">
+                <h2 class="section-title">Universités partenaires</h2>
+                <a onclick="window.location.href='/universites';" class="see-all">Voir toutes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="university-slider">
+                {% for universite in universites%}
+                <div class="university-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="university-img">
+                        <img src="../static/images/{{universite['images']}}" alt="{{universite['nom']}}">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.5</span>
+                        </div>
+                    </div>
+                    <div class="university-info">
+                        <h3>{{universite['nom']}}</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> {{universite['ville']}}</p>
+                        <div class="tags">
+                            <span></span>
+                            <span>{{universite['nombre_facultes']}} Facultés</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Fields Section -->
+    <section id="fields" class="fields">
+        <div class="container">
+            <div class="section-header wow fadeInUp">
+                <h2 class="section-title">Filières populaires</h2>
+                <a href="#" class="see-all">Voir toutes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="fields-grid">
+                <div class="field-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="field-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Informatique</h3>
+                    <p>Développement, réseaux, intelligence artificielle et systèmes d'information.</p>
+                    <a href="#" class="field-link">Voir détails <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="field-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="field-icon">
+                        <i class="fas fa-briefcase-medical"></i>
+                    </div>
+                    <h3>Médecine</h3>
+                    <p>Formation complète en médecine générale et spécialisations.</p>
+                    <a href="#" class="field-link">Voir détails <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="field-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="field-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Droit</h3>
+                    <p>Droit public, privé, des affaires et international.</p>
+                    <a href="#" class="field-link">Voir détails <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="field-card wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="field-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Gestion</h3>
+                    <p>Comptabilité, finance, marketing et ressources humaines.</p>
+                    <a href="#" class="field-link">Voir détails <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title wow fadeInUp">Ils ont trouvé leur voie</h2>
+            <p class="section-subtitle wow fadeInUp" data-wow-delay="0.2s">Ce que disent nos utilisateurs</p>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>Grâce à O-Kampus, j'ai pu découvrir la filière qui correspondait vraiment à mes aspirations. Les avis des anciens étudiants m'ont beaucoup aidé dans mon choix.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/80" alt="Aissatou Diallo">
+                        <div class="author-info">
+                            <h4>Aissatou Diallo</h4>
+                            <span>Étudiante en Médecine</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>La plateforme m'a permis de comparer toutes les universités offrant la filière que je voulais. Les informations sur les programmes étaient très complètes.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://via.placeholder.com/80" alt="Mamadou Bah">
+                        <div class="author-info">
+                            <h4>Mamadou Bah</h4>
+                            <span>Étudiant en Informatique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content wow fadeInUp">
+                <h2>Prêt à trouver la voie idéale ?</h2>
+                <p>Créez un compte gratuitement et accédez à toutes les fonctionnalités d'O-Kampus.</p>
+                <div class="cta-buttons">
+                    <a onclick="window.location.href='/inscription';" class="btn btn-primary">S'inscrire maintenant</a>
+                    <a href="#" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <img src="../static/images/o_kampus.png" alt="O-Kampus Logo">
+                        <span>O-Kampus</span>
+                    </div>
+                    <p>La plateforme complète de conseil pour les nouveaux bacheliers et étudiants en Guinée.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#universities">Universités</a></li>
+                        <li><a href="#fields">Filières</a></li>
+                        <li><a href="#testimonials">Témoignages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Guide d'orientation</a></li>
+                        <li><a href="#">Métiers d'avenir</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</li>
+                        <li><i class="fas fa-phone"></i> +224 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> contact@okampus.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-Kampus. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#">Confidentialité</a>
+                    <a href="#">Conditions</a>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="js/scrollreveal.min.js"></script>
+    <script src="../static/js/main.js"></script>
+    <script>
+        // Initialisation des animations
+        new WOW().init();
+        
+        // Configuration de ScrollReveal
+        ScrollReveal().reveal('.wow', {
+            delay: 200,
+            distance: '20px',
+            duration: 900,
+            easing: 'cubic-bezier(0.5, 0, 0, 1)',
+            interval: 100,
+            opacity: 0,
+            origin: 'bottom',
+            rotate: {
+                x: 0,
+                y: 0,
+                z: 0
+            },
+            scale: 1,
+            cleanup: true,
+            mobile: true,
+            reset: false,
+            useDelay: 'always',
+            viewFactor: 0.2,
+            viewOffset: {
+                top: 0,
+                right: 0,
+                bottom: 0,
+                left: 0
+            }
+        });
+
+        // Ajustement dynamique pour mobile
+function adjustHeroPadding() {
+    const navbar = document.querySelector('.navbar');
+    const hero = document.querySelector('.hero');
+    
+    if (window.innerWidth <= 768) {
+        const navbarHeight = navbar.offsetHeight;
+        hero.style.paddingTop = navbarHeight + 'px';
+    } else {
+        hero.style.paddingTop = '';
+    }
+}
+
+// Exécuter au chargement et au redimensionnement
+window.addEventListener('load', adjustHeroPadding);
+window.addEventListener('resize', adjustHeroPadding);
+    </script>
+</body>
+</html>

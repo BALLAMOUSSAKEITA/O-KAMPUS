@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Université Gamal Abdel Nasser - O-Kampus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/universite.css') }}">
+</head>
+<body class="university-page">
+    <!-- Navbar (identique à l'accueil) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="../static/images/o_kampus.png" alt="Une image" style="max-width: 60%; height: 60%;">
+                <!--<span>O-Kampus</span>-->
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Services</a>
+                <a href="#universities" class="nav-link">Universités</a>
+                <a href="#fields" class="nav-link">Filières</a>
+                <a href="#testimonials" class="nav-link">Témoignages</a>
+                 <a href="#testimonials" class="nav-link">Bourses</a>
+
+                <a onclick="window.location.href='/connexion';" class="btn btn-primary">Connexion</a>
+            </div>
+            <button class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+    <!-- Hero Section Université -->
+    <section class="university-hero hero">
+        <div class="university-overlay"></div>
+        <div class="container">
+            <div class="university-header">
+                <img src="../static/images/univ_uganc_conakry.jpeg" alt="Logo Université" class="university-logo">
+                <h1>Université Gamal Abdel Nasser</h1>
+                <div class="university-meta">
+                    <span class="location"><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</span>
+                    <span class="rating"><i class="fas fa-star"></i> 4.5/5</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container">
+        <a href="../index.html">Accueil</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Université Gamal Abdel Nasser</span>
+    </div>
+
+    <!-- Section Principale -->
+    <main class="container university-main">
+        <!-- Sidebar Facultés -->
+        <aside class="faculty-sidebar">
+            <h2>Facultés</h2>
+            <ul class="faculty-list">
+                <li class="active" data-faculty="medecine">
+                    <i class="fas fa-user-md"></i> Médecine
+                </li>
+                <li data-faculty="droit">
+                    <i class="fas fa-gavel"></i> Droit
+                </li>
+                <li data-faculty="science">
+                    <i class="fas fa-flask"></i> Sciences
+                </li>
+                <!-- Autres facultés -->
+            </ul>
+        </aside>
+
+        <!-- Contenu Principal -->
+        <div class="university-content">
+            <!-- Section Faculté (dynamique) -->
+            <section class="faculty-section active" id="medecine">
+                <div class="faculty-header">
+                    <h2><i class="fas fa-user-md"></i> Faculté de Médecine</h2>
+                    <div class="faculty-stats">
+                        <span class="stat"><i class="fas fa-graduation-cap"></i> 12 Filières</span>
+                        <span class="stat"><i class="fas fa-users"></i> 1,500 Étudiants</span>
+                    </div>
+                </div>
+
+                <!-- Filières -->
+                <div class="programs-grid">
+                    <!-- Carte Filière 1 -->
+                    <article class="program-card">
+                        <div class="program-header">
+                            <h3>Médecine Générale</h3>
+                            <div class="program-meta">
+                                <span class="duration"><i class="fas fa-clock"></i> 7 ans</span>
+                                <span class="likes"><i class="fas fa-thumbs-up"></i> 85%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="program-body">
+                            <p>Formation complète en médecine générale avec stages cliniques...</p>
+                            <ul class="program-features">
+                                <li><i class="fas fa-book"></i> 42 Matières</li>
+                                <li><i class="fas fa-chalkboard-teacher"></i> 120 Enseignants</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-footer">
+                            <a href="program.html?id=med1" class="btn btn-primary">Voir détails</a>
+                            <div class="reaction-buttons">
+                                <button class="like-btn"><i class="far fa-thumbs-up"></i></button>
+                                <button class="dislike-btn"><i class="far fa-thumbs-down"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Carte Filière 2 -->
+                    <article class="program-card">
+                        <!-- Structure similaire -->
+                    </article>
+                </div>
+            </section>
+
+            <!-- Autres sections facultés (masquées par défaut) -->
+            <section class="faculty-section" id="droit">
+                <!-- Contenu pour droit -->
+            </section>
+        </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content wow fadeInUp">
+                <h2>Prêt à trouver la voie idéale ?</h2>
+                <p>Créez un compte gratuitement et accédez à toutes les fonctionnalités d'O-Kampus.</p>
+                <div class="cta-buttons">
+                    <a onclick="window.location.href='/inscription';" class="btn btn-primary">S'inscrire maintenant</a>
+                    <a href="#" class="btn btn-outline">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <img src="../static/images/o_kampus.png" alt="O-Kampus Logo">
+                        <span>O-Kampus</span>
+                    </div>
+                    <p>La plateforme complète de conseil pour les nouveaux bacheliers et étudiants en Guinée.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#universities">Universités</a></li>
+                        <li><a href="#fields">Filières</a></li>
+                        <li><a href="#testimonials">Témoignages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Ressources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Guide d'orientation</a></li>
+                        <li><a href="#">Métiers d'avenir</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</li>
+                        <li><i class="fas fa-phone"></i> +224 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> contact@okampus.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 O-Kampus. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#">Confidentialité</a>
+                    <a href="#">Conditions</a>
+                    <a href="#">Mentions légales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../static/js/university.js"></script>
+</body>
+</html>

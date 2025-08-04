@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Médecine Générale - O-Kampus</title>
+    <!-- Mêmes includes que précédemment -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/programme.css') }}">
+
+</head>
+<body class="program-page">
+    <!-- Navbar (identique) -->
+
+    <!-- Hero Filière -->
+    <section class="program-hero">
+        <div class="container">
+            <div class="program-breadcrumb">
+                <a href="../index.html">Accueil</a>
+                <i class="fas fa-chevron-right"></i>
+                <a href="university.html">Université Gamal Abdel Nasser</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Médecine Générale</span>
+            </div>
+            
+            <div class="program-header">
+                <h1>Médecine Générale</h1>
+                <div class="program-meta">
+                    <span class="university"><i class="fas fa-university"></i> Université Gamal Abdel Nasser</span>
+                    <span class="faculty"><i class="fas fa-user-md"></i> Faculté de Médecine</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu Principal -->
+    <main class="container program-main">
+        <div class="program-content">
+            <!-- Section Description -->
+            <section class="program-section">
+                <h2><i class="fas fa-info-circle"></i> Description</h2>
+                <p>La filière de Médecine Générale forme des professionnels de santé compétents...</p>
+                
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/VIDEO_ID" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Section Matières -->
+            <section class="program-section">
+                <h2><i class="fas fa-book-open"></i> Matières</h2>
+                <div class="subjects-grid">
+                    <div class="subject-card">
+                        <h3>Anatomie</h3>
+                        <span class="credits">5 crédits</span>
+                        <p>Étude de la structure du corps humain...</p>
+                    </div>
+                    <!-- Autres matières -->
+                </div>
+            </section>
+
+            <!-- Section Débouchés -->
+            <section class="program-section">
+                <h2><i class="fas fa-briefcase"></i> Débouchés Professionnels</h2>
+                <ul class="career-list">
+                    <li>Médecin généraliste</li>
+                    <li>Spécialisation possible</li>
+                    <!-- Autres débouchés -->
+                </ul>
+            </section>
+        </div>
+
+        <!-- Sidebar Info -->
+        <aside class="program-sidebar">
+            <div class="program-card">
+                <div class="program-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Durée: <strong>7 ans</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Frais: <strong>500,000 GNF/an</strong></span>
+                    </div>
+                    <!-- Autres stats -->
+                </div>
+
+                <div class="reaction-widget">
+                    <h3>Évaluations</h3>
+                    <div class="rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5/5</span>
+                        </div>
+                        <span class="reviews">(128 avis)</span>
+                    </div>
+                    
+                    <div class="like-dislike">
+                        <button class="like-btn active">
+                            <i class="fas fa-thumbs-up"></i> 85%
+                        </button>
+                        <button class="dislike-btn">
+                            <i class="fas fa-thumbs-down"></i> 15%
+                        </button>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-primary btn-block">
+                    <i class="fas fa-file-signature"></i> Postuler
+                </a>
+            </div>
+
+            <!-- Avis Étudiants -->
+            <div class="reviews-section">
+                <h3>Derniers Avis</h3>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="../images/avatar1.jpg" alt="Étudiant">
+                        <div class="review-author">
+                            <strong>Mamadou Diallo</strong>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Excellente formation avec des professeurs compétents..."</p>
+                </div>
+                <!-- Autres avis -->
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer (identique) -->
+    <script src="../js/program.js"></script>
+</body>
+</html>
